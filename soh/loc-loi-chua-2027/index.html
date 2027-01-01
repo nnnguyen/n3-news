@@ -60,7 +60,7 @@ button:disabled{opacity:.55;cursor:default}
 .pic img{display:block;width:100%;height:auto}
 blockquote{font-size:28px;font-style:italic;font-weight:600;line-height:1.3;color:var(--deep);margin:10px 0 6px}
 .tip{background:#eef2ea;border-radius:12px;padding:14px;margin-top:24px;font-size:18px;line-height:1.5}
-#cName{color:#6b4d17;font-weight:700;font-style:italic;font-size:25px;line-height:1.3;text-wrap:balance;margin:0 0 4px}
+#cName{color:#6b4d17;font-weight:700;font-style:italic;font-size:21px;line-height:1.3;text-wrap:balance;margin:0 0 4px}
 .note{font-size:13px;color:#6d7567;margin-top:6px;min-height:18px}
 .err{color:#9b3b2e}
 /* drawer */
@@ -109,7 +109,7 @@ main:has(#home:not([hidden])) .scene{margin-top:0}
   main:has(#home:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;justify-items:center;column-gap:3vw;max-width:1200px;margin:0 auto;padding:16px 24px}
   #home:not([hidden]){display:contents}
   #home br{display:none}
-  main:has(#home:not([hidden])) .hv{grid-column:1;grid-row:2;margin-bottom:4vh}
+  main:has(#home:not([hidden])) .hv{grid-column:1;grid-row:2;margin-bottom:7.5vh}
   main:has(#home:not([hidden])) .hv img{width:clamp(46px,9vh,76px);height:auto}
   main:has(#home:not([hidden])) .hv p{font-size:clamp(12px,min(2.3vh,1.65vw),19px)}
   #name{grid-column:1;grid-row:3;width:min(320px,100%)}
@@ -119,21 +119,21 @@ main:has(#home:not([hidden])) .scene{margin-top:0}
   .seal{width:28%;height:auto;aspect-ratio:1;left:36%;top:20.5%}
   /* màn hình kết quả: trái là ảnh Thánh, phải là Lời Chúa */
   main:has(#result:not([hidden])){display:flex;flex-direction:column;padding:10px 20px}
-  main:has(#result:not([hidden])) .hv{display:flex;align-items:center;justify-content:center;gap:14px;margin:0;text-align:left}
-  main:has(#result:not([hidden])) .hv div{margin:0;gap:8px}
-  main:has(#result:not([hidden])) .hv img{width:38px;height:38px}
-  main:has(#result:not([hidden])) .hv p{font-size:13px;line-height:1.4}
-  main:has(#result:not([hidden])) h1{font-size:clamp(22px,4.4vh,34px);margin:1vh 0 0}
-  main:has(#result:not([hidden])) h1 span{display:inline;margin-left:.5em}
+  main:has(#result:not([hidden])) .hv{margin:0}
+  main:has(#result:not([hidden])) .hv div{margin-bottom:.6vh;gap:14px}
+  main:has(#result:not([hidden])) .hv img{width:clamp(36px,6vh,58px);height:auto}
+  main:has(#result:not([hidden])) .hv p{font-size:clamp(13px,1.9vh,17px);line-height:1.4}
+  main:has(#result:not([hidden])) h1{font-size:clamp(30px,5.8vh,56px);margin:1vh 0 0;line-height:1.05}
+  main:has(#result:not([hidden])) h1 span{margin-top:.2vh}
   #result:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .card{display:grid;grid-template-columns:auto minmax(0,420px);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:28px;align-content:center;max-width:min(960px,100%);margin:1.5vh auto;padding:2vh 24px;flex:0 1 auto;min-height:0}
-  .pic{grid-column:1;grid-row:1/-1;align-self:center;width:auto;margin:0;line-height:0}
-  .pic img{width:auto;height:auto;max-height:calc(100vh - 235px);max-width:44vw;min-height:0}
-  .card>blockquote,.card>#cRef,.card>#cName,.card>.tip{grid-column:2}
+  .card{display:grid;grid-template-columns:auto minmax(0,420px);grid-template-rows:1fr auto auto auto 1fr auto;column-gap:28px;align-content:center;max-width:min(960px,100%);margin:1.5vh auto;padding:2vh 24px;flex:0 1 auto;min-height:0}
+  .pic{grid-column:1;grid-row:1/6;align-self:center;justify-self:center;width:auto;margin:0;line-height:0}
+  .pic img{width:auto;height:auto;max-height:calc(100vh - clamp(300px,34vh + 90px,420px));max-width:44vw;min-height:0}
+  .card>blockquote,.card>#cRef,.card>.tip{grid-column:2}
   .card>blockquote{grid-row:2;font-size:clamp(20px,4vh,32px);margin:0 0 .8vh}
   .card>#cRef{grid-row:3}
-  .card>#cName{grid-row:4;margin-top:2.5vh;font-size:clamp(19px,3.4vh,28px)}
-  .card>.tip{grid-row:5;margin-top:2vh;padding:1.6vh 14px;font-size:clamp(14px,2.4vh,18px)}
+  .card>#cName{grid-column:1;grid-row:6;width:max-content;max-width:min(360px,40vw);justify-self:center;margin:1vh 0 0;font-size:clamp(15px,2.4vh,20px)}
+  .card>.tip{grid-row:4;margin-top:2vh;padding:1.6vh 14px;font-size:clamp(14px,2.4vh,18px)}
   #save{margin:0}
   #saveMsg{min-height:16px;margin-top:2px}
 }
@@ -290,7 +290,7 @@ function paint(im){
   c.save();box(c,x,y,w,h,24);c.clip();c.drawImage(im,x,y,w,h);c.restore();
   c.strokeStyle='#e6cf9c';c.lineWidth=8;box(c,x,y,w,h,24);c.stroke();
   const dong='Bạn đồng hành thiêng liêng của '+(name||'bạn');
-  block(c,dong,1476,'italic 700',54,SERIF,'#6b4d17',880,130,1.2);
+  block(c,dong,1476,'italic 700',46,SERIF,'#6b4d17',880,130,1.2);
   c.fillStyle='#eef2ea';box(c,110,1600,860,232,20);c.fill();
   block(c,'GỢI Ý SỐNG',1653,'600',30,SANS,'#46594a',800,45);
   block(c,$('cTip').textContent,1716,'400',40,SANS,'#3d4439',800,120,1.35);
